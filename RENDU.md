@@ -61,8 +61,14 @@
 ## Bonus (facultatif)
 
 14. Bonus réalisés et remarques :
-    >
+    > A. Ingress Traefik configuré sur le Service `site` (port 80), accessible via le port 8081. Après suppression d'un pod `site`, le site est resté accessible par l'Ingress pendant que le Deployment recréait le pod.
+
+    > B. Ajout d'une readinessProbe HTTP sur `/` et de ressources (requests : 50m CPU/32Mi, limits : 100m CPU/64Mi). Avec une probe sur `/nope`, nginx renvoie 404 : le pod devient NotReady et est retiré des endpoints du Service, sans redémarrage du conteneur.
+
+    > C. Lors du drain de `k3d-lab-agent-0`, le pod `site` évincé a été recréé sur `k3d-lab-server-0`. L'uncordon ne rapatrie pas les pods déjà replanifiés, il rend seulement le nœud éligible aux prochains placements (le pod Portainer, resté Pending pendant le drain, a ensuite été placé sur `agent-0`).
+
+    > D. Création du namespace `prod` et déploiement d'une seconde copie : chaque namespace possède ses propres Deployment, Service, ConfigMap et pods `site`. Les deux Services ont des IP et des endpoints distincts.
 
 ---
 
-**Score obtenu avec `./scripts/check.sh` :** ... / ...
+**Score obtenu avec `./scripts/check.sh` :** 17 / 18
